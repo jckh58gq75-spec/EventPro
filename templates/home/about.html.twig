@@ -1,0 +1,97 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}À propos - EventPro{% endblock %}
+
+{% block body %}
+<div class="page-header">
+    <div class="container">
+        <h1>À propos d'EventPro</h1>
+        <p>Découvrez notre mission et notre équipe</p>
+    </div>
+</div>
+
+<div class="container" style="max-width: 800px;">
+    <div class="card" style="margin-bottom: 2rem;">
+        <div class="card-body">
+            <h2 style="margin-bottom: 1rem;">Notre mission</h2>
+            <p style="line-height: 1.8; margin-bottom: 1.5rem;">
+                EventPro est née d'une vision simple : rendre la gestion d'événements accessible à tous. 
+                Que vous soyez un organisateur professionnel ou un particulier passionné, notre plateforme 
+                vous offre les outils nécessaires pour créer, promouvoir et gérer vos événements avec facilité.
+            </p>
+            <p style="line-height: 1.8; margin-bottom: 1.5rem;">
+                Notre équipe s'engage à fournir une expérience utilisateur exceptionnelle, avec des fonctionnalités 
+                modernes et intuitives qui simplifient chaque étape du processus de gestion d'événements.
+            </p>
+            <p style="line-height: 1.8;">
+                Depuis notre lancement, nous avons accompagné des milliers d'organisateurs dans la réussite 
+                de leurs événements, créant ainsi une communauté dynamique et engagée.
+            </p>
+        </div>
+    </div>
+
+    <div class="card" style="margin-bottom: 2rem;">
+        <div class="card-body">
+            <h2 style="margin-bottom: 1.5rem;">Nos valeurs</h2>
+            <div style="display: grid; gap: 1.5rem;">
+                <div style="display: flex; gap: 1rem; align-items: flex-start;">
+                    <div style="width: 48px; height: 48px; background: rgba(79, 70, 229, 0.1); border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24" stroke="var(--primary-color)">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                        </svg>
+                    </div>
+                    <div>
+                        <h3 style="font-size: 1.125rem; margin-bottom: 0.25rem;">Fiabilité</h3>
+                        <p style="margin-bottom: 0;">Une plateforme stable et sécurisée pour vos événements.</p>
+                    </div>
+                </div>
+                
+                <div style="display: flex; gap: 1rem; align-items: flex-start;">
+                    <div style="width: 48px; height: 48px; background: rgba(16, 185, 129, 0.1); border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24" stroke="var(--secondary-color)">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                        </svg>
+                    </div>
+                    <div>
+                        <h3 style="font-size: 1.125rem; margin-bottom: 0.25rem;">Innovation</h3>
+                        <p style="margin-bottom: 0;">Des fonctionnalités modernes pour une gestion efficiente.</p>
+                    </div>
+                </div>
+                
+                <div style="display: flex; gap: 1rem; align-items: flex-start;">
+                    <div style="width: 48px; height: 48px; background: rgba(245, 158, 11, 0.1); border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24" stroke="var(--accent-color)">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
+                        </svg>
+                    </div>
+                    <div>
+                        <h3 style="font-size: 1.125rem; margin-bottom: 0.25rem;">Communauté</h3>
+                        <p style="margin-bottom: 0;">Un espace où les passionnés d'événements se retrouvent.</p>
+                    </div>
+                </div>
+                
+                <div style="display: flex; gap: 1rem; align-items: flex-start;">
+                    <div style="width: 48px; height: 48px; background: rgba(239, 68, 68, 0.1); border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24" stroke="var(--danger-color)">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+                        </svg>
+                    </div>
+                    <div>
+                        <h3 style="font-size: 1.125rem; margin-bottom: 0.25rem;">Passion</h3>
+                        <p style="margin-bottom: 0;">Une équipe dédiée à la réussite de vos événements.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-body text-center" style="padding: 3rem;">
+            <h2 style="margin-bottom: 1rem;">Prêt à nous rejoindre ?</h2>
+            <p style="margin-bottom: 2rem;">Commencez dès maintenant à créer vos événements sur EventPro</p>
+            <a href="{{ path('app_register') }}" class="btn btn-primary btn-lg">Créer un compte gratuit</a>
+        </div>
+    </div>
+</div>
+{% endblock %}
+

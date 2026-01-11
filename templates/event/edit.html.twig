@@ -1,0 +1,94 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Modifier l'événement - EventPro{% endblock %}
+
+{% block body %}
+<div class="page-header">
+    <div class="container">
+        <h1>Modifier l'événement</h1>
+        <p>Mettez à jour les informations de votre événement</p>
+    </div>
+</div>
+
+<div class="container">
+    <div style="max-width: 800px; margin: 0 auto;">
+        <a href="{{ path('app_event_show', {'id': event.id}) }}" class="btn btn-secondary btn-sm mb-4">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+            </svg>
+            Retour à l'événement
+        </a>
+
+        <div class="card">
+            <div class="card-body">
+                <form method="POST" action="{{ path('app_event_edit', {'id': event.id}) }}">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="title" class="form-label">Titre de l'événement *</label>
+                            <input type="text" id="title" name="title" class="form-input" required value="{{ event.title }}">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="description" class="form-label">Description</label>
+                        <textarea id="description" name="description" class="form-textarea">{{ event.description }}</textarea>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="date" class="form-label">Date et heure *</label>
+                            <input type="datetime-local" id="date" name="date" class="form-input" required value="{{ event.date ? event.date.format('Y-m-d\\TH:i') : '' }}">
+                        </div>
+                        <div class="form-group">
+                            <label for="category" class="form-label">Catégorie</label>
+                            <select id="category" name="category" class="form-select">
+                                <option value="">Sélectionnez une catégorie</option>
+                                <option value="conference" {{ event.category == 'conference' ? 'selected' }}>Conférence</option>
+                                <option value="hackathon" {{ event.category == 'hackathon' ? 'selected' }}>Hackathon</option>
+                                <option value="salon" {{ event.category == 'salon' ? 'selected' }}>Salon</option>
+                                <option value="formation" {{ event.category == 'formation' ? 'selected' }}>Formation</option>
+                                <option value="social" {{ event.category == 'social' ? 'selected' }}>Social</option>
+                                <option value="autre" {{ event.category == 'autre' ? 'selected' }}>Autre</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="place" class="form-label">Lieu *</label>
+                        <input type="text" id="place" name="place" class="form-input" required value="{{ event.place }}">
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="capacity" class="form-label">Capacité (nombre de places)</label>
+                            <input type="number" id="capacity" name="capacity" class="form-input" min="1" value="{{ event.capacity }}">
+                        </div>
+                        <div class="form-group">
+                            <label for="price" class="form-label">Prix (DH)</label>
+                            <input type="number" id="price" name="price" class="form-input" min="0" step="0.01" value="{{ event.price }}">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-checkbox">
+                            <input type="checkbox" name="isPublished" {{ event.isPublished ? 'checked' }}>
+                            <span>Publier l'événement</span>
+                        </label>
+                    </div>
+
+                    <div class="flex gap-3" style="margin-top: 2rem;">
+                        <button type="submit" class="btn btn-primary btn-lg">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                            </svg>
+                            Enregistrer les modifications
+                        </button>
+                        <a href="{{ path('app_event_show', {'id': event.id}) }}" class="btn btn-secondary btn-lg">Annuler</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+

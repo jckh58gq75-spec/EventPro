@@ -1,0 +1,31 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Participants - EventPro{% endblock %}
+
+{% block body %}
+<div class="card">
+    <h2>Gestion des participants</h2>
+
+    <form>
+        <div class="form-group">
+            <label>Nom du participant</label>
+            <input type="text" placeholder="Nom">
+        </div>
+
+        <div class="form-group">
+            <label>Email</label>
+            <input type="email" placeholder="email@example.com">
+        </div>
+
+        <button class="btn">Ajouter</button>
+    </form>
+
+    <hr>
+
+    <h3>Liste des participants</h3>
+    <ul>
+        <li>Ahmed – ahmed@email.com</li>
+        <li>Sara – sara@email.com</li>
+    </ul>
+</div>
+{% endblock %}

@@ -1,11 +1,91 @@
-# yaml-language-server: $schema=../vendor/symfony/routing/Loader/schema/routing.schema.json
+# Home Routes
+home:
+  path: /
+  controller: App\Controller\HomeController::index
 
-# This file is the entry point to configure the routes of your app.
-# Methods with the #[Route] attribute are automatically imported.
-# See also https://symfony.com/doc/current/routing.html
+about:
+  path: /about
+  controller: App\Controller\HomeController::about
 
-# To list all registered routes, run the following command:
-#   bin/console debug:router
+contact:
+  path: /contact
+  controller: App\Controller\HomeController::contact
 
+# Event Routes
+events:
+  path: /events
+  controller: App\Controller\EventController::index
+
+events_upcoming:
+  path: /events/upcoming
+  controller: App\Controller\EventController::upcoming
+
+event_create:
+  path: /events/create
+  controller: App\Controller\EventController::create
+
+event_show:
+  path: /events/{id}
+  controller: App\Controller\EventController::show
+  requirements:
+    id: \d+
+
+event_edit:
+  path: /events/{id}/edit
+  controller: App\Controller\EventController::edit
+  requirements:
+    id: \d+
+
+event_delete:
+  path: /events/{id}/delete
+  controller: App\Controller\EventController::delete
+  methods: [POST]
+  requirements:
+    id: \d+
+
+event_publish:
+  path: /events/{id}/publish
+  controller: App\Controller\EventController::publish
+  requirements:
+    id: \d+
+
+# Authentication Routes
+auth_login:
+  path: /login
+  controller: App\Controller\AuthController::login
+
+auth_logout:
+  path: /logout
+  controller: App\Controller\AuthController::logout
+
+auth_register:
+  path: /register
+  controller: App\Controller\AuthController::register
+
+auth_profile:
+  path: /profile
+  controller: App\Controller\AuthController::profile
+
+auth_profile_edit:
+  path: /profile/edit
+  controller: App\Controller\AuthController::editProfile
+  methods: [POST]
+
+# Dashboard Routes
+dashboard:
+  path: /dashboard
+  controller: App\Controller\DashboardController::index
+
+dashboard_events:
+  path: /dashboard/events
+  controller: App\Controller\DashboardController::events
+
+dashboard_stats:
+  path: /dashboard/stats
+  controller: App\Controller\DashboardController::stats
+
+# Import routes from attributes
 controllers:
-    resource: routing.controllers
+  resource: ../src/Controller/
+  type: attribute
+

@@ -1,20 +1,63 @@
+.DS_Store
+.idea/
+.vscode/
+*.log
+*.bak
+*.swp
+*~
 
-###> symfony/framework-bundle ###
-/.env.local
-/.env.local.php
-/.env.*.local
-/config/secrets/prod/prod.decrypt.private.php
-/public/bundles/
+# PHP
+vendor/
+node_modules/
+.phpunit.cache/
+
+# Symfony
+.env.local
+.env.prod
+.env.*.local
 /var/
 /vendor/
-###< symfony/framework-bundle ###
 
-###> phpunit/phpunit ###
-/phpunit.xml
-/.phpunit.cache/
-###< phpunit/phpunit ###
+# IDE
+.idea/
+.vscode/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
 
-###> symfony/asset-mapper ###
-/public/assets/
-/assets/vendor/
-###< symfony/asset-mapper ###
+# OS
+Thumbs.db
+.DS_Store
+*.DS_Store
+
+# Environment
+.env
+.env.local
+.env.*.local
+*.local
+
+# Cache
+var/cache/*
+!var/cache/.gitkeep
+var/log/*
+!var/log/.gitkeep
+var/sessions/*
+!var/sessions/.gitkeep
+
+# Build
+public/build/
+!public/build/.gitkeep
+
+# Composer
+composer.phar
+
+# NPM
+npm-debug.log
+yarn-error.log
+
+# Docker
+docker-compose.override.yml
+.env
+

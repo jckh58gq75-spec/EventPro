@@ -1,0 +1,46 @@
+services:
+  - type: web
+    name: eventpro
+    env: php
+    buildCommand: |
+      composer install --no-dev --optimize-autoloader
+    startCommand: heroku-php-apache2 public/
+    envVars:
+      - key: APP_ENV
+        value: prod
+      - key: APP_DEBUG
+        value: false
+      - key: APP_SECRET
+        generateValue: true
+      - key: DATABASE_URL
+        fromDatabase:
+          name: eventpro-db
+          property: connectionString
+    disks:
+      - name: storage
+        mountPath: /var/www/html/var
+        sizeGB: 1
+
+  - type: cron
+    name: eventpro-cron
+    env: php
+    schedule: "0 * * * *"
+    buildCommand: composer install --no-dev --optimize-autoloader
+    startCommand: php bin/console messenger:consume cron --time-limit=60
+    envVars:
+      - key: APP_ENV
+        value: prod
+      - key: DATABASE_URL
+        fromDatabase:
+          name: eventpro-db
+          property: connectionString
+
+databases:
+  - name: eventpro-db
+    plan: starter
+    databaseName: eventpro
+    user: eventpro
+    properties:
+      kind: postgresql
+      version: "16"
+

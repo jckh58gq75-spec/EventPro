@@ -1,0 +1,144 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ event.title }} - EventPro{% endblock %}
+
+{% block body %}
+<div class="container py-5">
+    <div class="event-details">
+        <!-- Main Content -->
+        <div>
+            <a href="{{ path('app_events') }}" class="btn btn-secondary btn-sm mb-4">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+                </svg>
+                Retour aux événements
+            </a>
+
+            <div class="event-main-image event-color-{{ (event.id % 5) + 1 }}">
+                <svg xmlns="http://www.w3.org/2000/svg" width="80" height="80" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
+                </svg>
+            </div>
+
+            <div class="card">
+                <div class="card-body">
+                    {% if event.category %}
+                    <span class="badge badge-primary mb-3">{{ event.category|capitalize }}</span>
+                    {% endif %}
+                    
+                    <h1 style="margin-bottom: 1.5rem;">{{ event.title }}</h1>
+
+                    {% if event.description %}
+                    <div style="margin-bottom: 2rem;">
+                        <h3 style="font-size: 1.125rem; margin-bottom: 0.75rem;">Description</h3>
+                        <p style="line-height: 1.8;">{{ event.description }}</p>
+                    </div>
+                    {% endif %}
+
+                    <div class="card" style="background: var(--bg-secondary); border: none;">
+                        <div class="card-body">
+                            <h3 style="font-size: 1.125rem; margin-bottom: 1rem;">Participants</h3>
+                            <div class="flex items-center gap-3">
+                                <div style="width: 60px; height: 60px; background: var(--primary-color); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-size: 1.25rem; font-weight: 600;">
+                                    {{ event.capacity|default('∞') }}
+                                </div>
+                                <div>
+                                    <div style="font-weight: 600; font-size: 1.25rem;">{{ event.capacity|default('Illimité') }}</div>
+                                    <div style="color: var(--text-secondary);">places disponibles</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sidebar -->
+        <div>
+            <div class="event-info-card" style="position: sticky; top: 90px;">
+                <h3 style="font-size: 1.125rem; margin-bottom: 1.5rem;">Informations</h3>
+
+                <div class="event-info-item">
+                    <div class="event-info-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                        </svg>
+                    </div>
+                    <div class="event-info-content">
+                        <div class="event-info-label">Date et heure</div>
+                        <div class="event-info-value">{{ event.formattedDate }}</div>
+                    </div>
+                </div>
+
+                <div class="event-info-item">
+                    <div class="event-info-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                        </svg>
+                    </div>
+                    <div class="event-info-content">
+                        <div class="event-info-label">Lieu</div>
+                        <div class="event-info-value">{{ event.place }}</div>
+                    </div>
+                </div>
+
+                <div class="event-info-item">
+                    <div class="event-info-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        </svg>
+                    </div>
+                    <div class="event-info-content">
+                        <div class="event-info-label">Prix</div>
+                        <div class="event-info-value" style="font-size: 1.5rem; color: var(--secondary-color);">{{ event.formattedPrice }}</div>
+                    </div>
+                </div>
+
+                <div class="event-info-item">
+                    <div class="event-info-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
+                        </svg>
+                    </div>
+                    <div class="event-info-content">
+                        <div class="event-info-label">Capacité</div>
+                        <div class="event-info-value">{{ event.capacity|default('Illimitée') }}</div>
+                    </div>
+                </div>
+
+                <div style="margin-top: 2rem;">
+                    <button class="btn btn-primary btn-lg w-full" style="width: 100%;">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 5v2m0 4v2m0 4v2M5 5a2 2 0 00-2 2v3a2 2 0 110 4v3a2 2 0 002 2h14a2 2 0 002-2v-3a2 2 0 110-4V7a2 2 0 00-2-2H5z" />
+                        </svg>
+                        S'inscrire à l'événement
+                    </button>
+                </div>
+
+                {% if is_granted('ROLE_ADMIN') or app.user %}
+                <div style="margin-top: 1rem; display: flex; gap: 0.5rem;">
+                    <a href="{{ path('app_event_edit', {'id': event.id}) }}" class="btn btn-secondary" style="flex: 1;">
+                        Modifier
+                    </a>
+                    <form action="{{ path('app_event_delete', {'id': event.id}) }}" method="POST" style="flex: 1;" onsubmit="return confirm('Êtes-vous sûr de vouloir supprimer cet événement ?');">
+                        <button type="submit" class="btn btn-danger w-full">Supprimer</button>
+                    </form>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+{% block stylesheets %}
+<style>
+.event-color-1 { background: linear-gradient(135deg, #4f46e5, #7c3aed); }
+.event-color-2 { background: linear-gradient(135deg, #10b981, #059669); }
+.event-color-3 { background: linear-gradient(135deg, #f59e0b, #d97706); }
+.event-color-4 { background: linear-gradient(135deg, #ef4444, #dc2626); }
+.event-color-5 { background: linear-gradient(135deg, #8b5cf6, #7c3aed); }
+</style>
+{% endblock %}
+{% endblock %}
+

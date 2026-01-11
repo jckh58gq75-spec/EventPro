@@ -1,0 +1,18 @@
+{% extends 'base.html.twig' %}
+
+{% block body %}
+<h1>Créer un événement</h1>
+
+<form class="form">
+    <label>Nom de l’événement</label>
+    <input type="text" placeholder="Ex: Conférence Tech">
+
+    <label>Date</label>
+    <input type="date">
+
+    <label>Lieu</label>
+    <input type="text" placeholder="Ex: Casablanca">
+
+    <button type="submit">Créer</button>
+</form>
+{% endblock %}
